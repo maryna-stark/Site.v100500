@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stark Affiliates</title>
+  <meta name="description" content="Stark Affiliates – iGaming affiliate network. CPA, RevShare & Hybrid deals, fast payouts, quality brands." />
+
+  <!-- Social share -->
+  <meta property="og:title" content="Stark Affiliates" />
+  <meta property="og:description" content="Exclusive CPA, RevShare & Hybrid deals. Fast payouts. Quality brands." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://example.com/images/stark-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Performance: Preload hero assets -->
+  <link rel="preload" as="image" href="Stark logo white.png" />
+  <link rel="preload" as="image" href="hero-mascot.png" />
+
+  <style>
+    :root{
+      --pink:#ff007c;--gold:#ffcc00;--ink:#0e0e1a;--muted:#aab;
+      --card:rgba(255,255,255,.06);
+      --grad-1:
+        radial-gradient(circle at 10% 90%, rgba(255,0,124,.35), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255,204,0,.25), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(0,153,255,.12), transparent 60%),
+        linear-gradient(135deg, #001f5c 0%, #4a004f 50%, #0e0e1a 100%);
+      --shadow:0 10px 30px rgba(0,0,0,.35),0 0 20px rgba(255,0,124,.15);
+      --radius:18px;
+      /* header height for viewport math */
+      --hdr:68px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Montserrat',sans-serif;color:#fff;background:var(--grad-1);background-attachment:fixed}
+    h1,h2,h3{font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+    h1{font-size:clamp(1.6rem,2.8vw,3.2rem);margin:.25rem 0;background:linear-gradient(90deg,#fff,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    h2{font-size:clamp(1.6rem,2.4vw,2.4rem);margin:40px 0 20px;text-align:center;background:linear-gradient(90deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    section{padding:80px 20px;max-width:1200px;margin:auto}
+
+    /* Header (sticky glass) */
+    header{
+      position:sticky;top:0;z-index:1000;backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(to bottom,rgba(10,10,18,.72),rgba(10,10,18,.55));
+      border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 24px rgba(0,0,0,.35)
+    }
+    .nav-row{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+    .brand img{height:56px;inline-size:auto}
+    nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+    nav a{color:#fff;text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px;opacity:.9}
+    nav a:hover,nav a.active{background:rgba(255,255,255,.06);opacity:1}
+    .lang{display:flex;align-items:center;gap:8px}
+    .lang label{position:absolute;left:-9999px}
+    .lang select{appearance:none;background:#fff;border:1px solid rgba(0,0,0,.2);color:#000;padding:8px 12px;border-radius:12px;font-weight:700}
+    .cta{display:flex;gap:10px;margin-left:8px}
+
+    /* Hamburger */
+    .hamburger{display:none;gap:6px;flex-direction:column;cursor:pointer;margin-left:12px}
+    .hamburger span{width:24px;height:2px;background:#fff;border-radius:2px}
+
+    @media(max-width:860px){
+      nav{display:none}
+      nav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:68px;background:rgba(10,10,18,.92);padding:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+      .cta{display:none}
+      .hamburger{display:flex}
+      .lang{margin-left:auto}
+    }
+
+    .btn{cursor:pointer;border:none;font-weight:800;border-radius:999px;padding:10px 18px;transition:transform .2s ease,box-shadow .2s ease}
+    .btn.primary{background:linear-gradient(90deg,var(--pink),var(--gold));color:#fff;box-shadow:0 6px 20px rgba(255,0,124,.28)}
+    .btn.secondary{background:rgba(255,255,255,.9);color:#000}
+    .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .btn.primary:hover{box-shadow:0 0 10px rgba(255,0,124,.35),0 0 28px rgba(255,0,124,.22);transform:translateY(-2px)}
+    .btn.secondary:hover{background:#fff;box-shadow:0 6px 18px rgba(255,255,255,.2);transform:translateY(-2px)}
+
+    /* Hero */
+    #hero{position:relative;overflow:hidden}
+    #hero::before{
+      content:"";position:absolute;inset:-10%;
+      background:
+        radial-gradient(60% 60% at 100% 0%, rgba(255,0,124,.18), transparent 60%),
+        radial-gradient(70% 70% at 0% 100%, rgba(255,204,0,.12), transparent 65%),
+        linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%);
+      pointer-events:none;z-index:0
+    }
+    #hero .wrap{
+      position:relative;z-index:1;
+      display:grid;
+      grid-template-columns: minmax(320px, 1.2fr) minmax(260px, .8fr);
+      gap:28px;align-items:center;padding-top:48px
+    }
+
+    /* Friendlier subtext font + better measure */
+    .lead{
+      font-family: "Plus Jakarta Sans", "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#e7e7ff;
+      max-width:70ch;
+      line-height:1.6;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      text-wrap: pretty;
+      margin-top: 10px;
+    }
+    .lead strong{
+      font-weight:700;
+      color: var(--gold); /* solid yellow */
+      background:none;
+      -webkit-background-clip: initial;
+      -webkit-text-fill-color: initial;
+    }
+
+    .hero-img{display:flex;justify-content:center}
+    .hero-img img{
+      max-width:460px;
+      width:100%;height:auto;
+      filter:drop-shadow(0 12px 28px rgba(255,0,124,.3))
+    }
+
+    /* Actions */
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    @media (max-width:680px){
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .hero-actions .btn{width:100%}
+    }
+
+    /* RESPONSIVE: stack for tablets/phones and move robot under text */
+    @media (max-width: 1024px){
+      #hero .wrap{
+        grid-template-columns: 1fr;
+        gap:22px;
+      }
+      #hero .wrap > .hero-img{order:2}
+      #hero .wrap > div:first-child{order:1}
+      .hero-img img{max-width:340px}
+    }
+    @media (max-width: 680px){
+      #hero .wrap{padding-top:0}
+      .lead{
+        max-width: 72ch;
+        font-size: clamp(1rem, 3.2vw, 1.05rem);
+      }
+      .hero-img img{max-width:280px; margin-top: 8px}
+    }
+    @media (max-width: 420px){
+      .hero-img img{max-width:240px}
+    }
+
+    /* About with mascots outside */
+    #about{position:relative}
+    #about .about-card{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;padding:22px;box-shadow:var(--shadow);
+      max-width:900px;margin:0 auto;font-size:1.05rem;color:#e9e9ff;
+      text-align:center;position:relative;z-index:1;
+    }
+    .about-mascot{
+      position:absolute;top:50%;transform:translateY(-50%);
+      filter:drop-shadow(0 12px 32px rgba(255,0,124,.35));opacity:.97;
+      width:320px;height:320px;object-fit:contain;pointer-events:none;z-index:0;
+    }
+    .about-mascot--left{left:-210px}
+    .about-mascot--right{right:-210px}
+    @media(max-width:1024px){
+      .about-mascot{width:260px;height:260px}
+      .about-mascot--left{left:-150px}
+      .about-mascot--right{right:-150px}
+    }
+    @media(max-width:680px){
+      .about-mascot{width:160px;height:160px}
+      .about-mascot--left{left:-90px}
+      .about-mascot--right{right:-90px}
+    }
+    @media(max-width:400px){
+      .about-mascot{display:none}
+    }
+
+    /* Process */
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{
+      position:relative;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)
+    }
+    .step::after{content:"";position:absolute;inset:0;border-radius:var(--radius);border:1px solid transparent;pointer-events:none;
+      background:linear-gradient(90deg,rgba(255,0,124,.4),rgba(255,204,0,.25)) border-box;
+      -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;opacity:.25}
+    .step h3{font-size:1.12rem;margin:.2rem 0 .6rem}
+    .kicker{font-size:.9rem;color:var(--muted);letter-spacing:.08em}
+    @media(max-width:1024px){.process-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.process-grid{grid-template-columns:1fr}}
+
+    /* Verticals — bigger bubbles */
+    .bubbles{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+    .bubble{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      min-height:200px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px 16px;
+      box-shadow:0 12px 28px rgba(0,0,0,.3);transition:transform .25s,box-shadow .25s;
+    }
+    .bubble:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(255,0,124,.25)}
+    .bubble-title{
+      font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:.5px;
+      font-size:1.1rem;text-align:center;background:linear-gradient(90deg,#fff,var(--pink));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent
+    }
+    .bubble img{max-width:120px;height:auto;filter:drop-shadow(0 10px 20px rgba(255,0,124,.28))}
+    @media(max-width:768px){.bubbles{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.bubbles{grid-template-columns:1fr}}
+
+    /* Team (logos fit with no background showing) */
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:18px;justify-content:center}
+    .member{
+      background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;
+      padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between
+    }
+    .avatar-wrap{
+      width:140px;height:140px;border-radius:50%;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.18);
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+      box-shadow:0 8px 24px rgba(0,0,0,.35);
+      margin:0 auto 10px;
+    }
+    .logo-avatar{width:100%;height:100%;object-fit:cover;background:transparent;display:block;}
+    .role{color:var(--muted);font-size:.95rem;opacity:.9}
+    .social-buttons{display:flex;justify-content:center;gap:10px;margin-top:10px}
+    .social-buttons a{color:var(--pink);font-size:20px;text-decoration:none;transition:color .2s}
+    .social-buttons a:hover{color:#fff}
+
+    @media(max-width:1024px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.team-grid{grid-template-columns:1fr;gap:14px}}
+
+    /* Contact */
+    #contact .grid{display:grid;grid-template-columns:1fr .7fr;gap:24px}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form .row>*{width:100%}
+    label{display:block;margin-bottom:6px}
+    input,textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;padding:10px;width:100%}
+    textarea{min-height:120px}
+    @media(max-width:1024px){#contact .grid{grid-template-columns:1fr}form .row{grid-template-columns:1fr 1fr}}
+    @media(max-width:680px){form .row{grid-template-columns:1fr}}
+    @media(max-width:480px){.lang select{padding:6px 10px;font-size:.9rem}}
+
+    /* Footer */
+    footer{position:relative;background:#000;padding:40px 20px;text-align:center;color:#aab;margin-top:80px;border-top:none}
+    footer::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--pink),var(--gold));opacity:.65}
+    .social a{color:#aaa;font-size:26px;margin:0 10px;text-decoration:none}
+    .social a:hover{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.4)}
+
+    /* Popups */
+    .popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:2000}
+    .popup{background:#fff;color:#000;padding:22px;border-radius:14px;max-width:520px;width:92%}
+    .popup .close{float:right;cursor:pointer;font-weight:900}
+
+    /* Floating Utilities (Go up + Join Now) */
+    .float-utilities{position:fixed;right:24px;bottom:24px;z-index:1500;display:flex;gap:12px;align-items:center}
+    #scrollTopBtn{
+      display:none;width:64px;height:64px;border:none;border-radius:50%;cursor:pointer;
+      background:radial-gradient(60% 60% at 50% 50%,rgba(255,0,124,.28),transparent 62%),
+                 linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+      box-shadow:0 0 14px rgba(255,0,124,.55),0 0 30px rgba(255,0,124,.35),0 12px 30px rgba(0,0,0,.38);
+      position:relative;transition:transform .2s, box-shadow .2s;backdrop-filter:blur(6px) saturate(140%);
+    }
+    #scrollTopBtn::before{
+      content:"↑";display:inline-block;width:100%;text-align:center;line-height:64px;font-size:34px;color:var(--pink);
+      text-shadow:0 0 10px var(--pink),0 0 24px var(--pink),0 0 40px var(--pink)
+    }
+    #scrollTopBtn:hover{transform:translateY(-4px) scale(1.05)}
+
+    /* Join Now button */
+    #joinNow{
+      display:none;border:none;border-radius:999px;padding:12px 38px;font-weight:900;
+      background:linear-gradient(90deg,var(--pink),var(--gold));color:#fff;
+      box-shadow:0 10px 30px rgba(255,0,124,.35);
+      position:relative;cursor:pointer;transition:transform .25s, opacity .25s;
+    }
+    #joinNow:hover{transform:translateY(-3px)}
+
+    /* $$$ Firework sparks around Join Now */
+    .fireworks{
+      position:fixed;right:24px;bottom:24px;
+      width:0;height:0;pointer-events:none;z-index:1499;
+    }
+    .spark{
+      position:absolute;left:0;top:0;font-weight:900;font-family:'Orbitron',sans-serif;
+      color:#fff;opacity:0;filter:drop-shadow(0 0 8px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(255,204,0,.8));
+      will-change:transform,opacity;
+      transform:translate(0,0) scale(.6);
+      animation: pop 900ms ease-out forwards;
+    }
+    @keyframes pop{
+      0%{opacity:0;transform:translate(0,0) scale(.6)}
+      15%{opacity:1}
+      85%{opacity:1}
+      100%{opacity:0;transform:translate(var(--dx), var(--dy)) scale(1)}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
+    }
+
+    /* --- Mobile hotfixes (2025-08-25) --- */
+    @media (max-width:500px){
+      .about-mascot{display:none!important}
+    }
+    @media (max-width:680px){
+      .float-utilities{bottom:90px}
+      #process, #contact{padding-bottom:140px}
+    }
+
+    /* Analytics (Us in Numbers) */
+    #analytics .stats{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+    }
+    #analytics .stat{
+      background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:20px;
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 10px 26px rgba(0,0,0,.32);
+    }
+    #analytics .value{
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(1.6rem,3.2vw,2.4rem);
+      line-height:1.1;
+      margin:0;
+      background:linear-gradient(90deg,var(--pink),var(--gold));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      font-weight:700;
+    }
+    #analytics .label{color:#e9e9ff;opacity:.9;margin-top:8px}
+
+    /* Responsive columns for Analytics */
+    @media(max-width:1024px){#analytics .stats{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:680px){#analytics .stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:420px){#analytics .stats{grid-template-columns:1fr}}
+
+    /* === Mobile About mascots behavior override (2025-08-26) === */
+    @media (max-width: 560px){
+      /* Hide left mascot entirely */
+      .about-mascot--left{ display:none !important; }
+
+      /* Drop right mascot under the section as a centered inline image */
+      .about-mascot--right{
+        position: static !important;
+        display: block !important;
+        margin: 28px auto 0 !important;
+        width: 180px !important;
+        height: auto !important;
+        transform: none !important;
+      }
+    }
+
+    /* === Mobile About mascots flow fix (2025-08-26) === */
+    @media (max-width: 560px){
+      /* Turn #about into a column flex container so we can reorder children */
+      #about{
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0 !important;
+      }
+      /* Ensure the card appears first */
+      #about .about-card{ order: 1 !important; width: 100%; max-width: 900px; }
+      /* Hide the left mascot */
+      .about-mascot--left{ display:none !important; }
+      /* Place the right mascot AFTER the card */
+      .about-mascot--right{
+        order: 2 !important;
+        position: static !important;
+        display: block !important;
+        margin: 28px auto 0 !important;
+        width: 180px !important;
+        height: auto !important;
+        transform: none !important;
+      }
+    }
+
+    /* ===========================
+       NEW: Spacing + Mobile Hero fit + Mascot after Analytics
+       =========================== */
+
+    /* Desktop (>680px): slightly smaller section gaps + tighter h2 margins */
+    @media (min-width: 681px){
+      section{ padding:60px 20px; }            /* was 80px */
+      h2{ margin:32px 0 16px; }                /* a touch tighter */
+    }
+
+    /* Mobile (≤680px): tighter section gaps, hero fits viewport, mascot after analytics */
+    @media (max-width: 680px){
+      section{ padding:40px 16px; }            /* tighter gaps between blocks */
+      h2{ margin:24px 0 12px; }
+
+      /* Make hero auto-fit any device height, accounting for sticky header */
+      #hero{
+        min-height: calc(100svh - var(--hdr));
+        display:flex;
+        align-items:center;
+      }
+      #hero .wrap{
+        padding-top:0;
+        margin:auto;
+      }
+
+      /* Add a mascot after "Us in Numbers" (mobile only) */
+      #analytics::after{
+        content:"";
+        display:block;
+        width:180px;
+        height:180px; /* keeps layout stable while the bg scales */
+        margin:28px auto 0;
+        background:url('mascot7.png') center/contain no-repeat; /* swap to any mascot you prefer */
+        filter: drop-shadow(0 12px 28px rgba(255,0,124,.35));
+        opacity:.98;
+      }
+    }
+
+/* === MOBILE PACK: tighter vertical rhythm (≤680px) === */
+@media (max-width: 680px){
+  /* Global section padding & headings */
+  section{ padding:26px 14px; }           /* was 40px 16px */
+  h2{ margin:16px 0 10px; }               /* was 24px 0 12px */
+
+  /* Hero: minimal inner padding so it truly fits the screen */
+  #hero{
+    min-height: calc(100svh - var(--hdr));
+    display:flex; align-items:center;
+  }
+  #hero .wrap{ padding:12px 14px 10px; }  /* was padding-top:0 only */
+
+  /* About */
+  #about .about-card{ padding:16px; }     /* tighter card spacing */
+
+  /* Process */
+  .process-grid{ gap:12px; }              /* was 18px */
+  .step{ padding:14px; }                  /* was 18px */
+
+  /* Verticals */
+  #verticals .bubbles{ gap:14px; }        /* was 24px */
+  .bubble{ min-height:160px; padding:16px 12px; } /* was 200px & 22px 16px */
+
+  /* Team */
+  .team-grid{ gap:12px; }                 /* was 18px */
+
+  /* Footer spacing */
+  footer{ margin-top:32px; padding:28px 16px; }   /* was 80px top & 40px padding */
+
+  /* Mascot after "Us in Numbers" — smaller + less margin */
+  #analytics::after{
+    margin:16px auto 0;                   /* was 28px */
+    width:160px; height:140px;            /* was 180x180 */
+    background:url('mascot7.png') center/contain no-repeat;
+    filter: drop-shadow(0 10px 24px rgba(255,0,124,.28));
+  }
+}
+@media (max-width: 680px){
+  #process{ padding-bottom:48px !important; }   /* was 140px */
+  /* keep Contact comfy but tighter too (optional) */
+  #contact{ padding-bottom:64px !important; }   /* was 140px */
+}
+/* === Hero mascot sizing to match Process cards === */
+@media (max-width: 680px){
+  .hero-img img{
+    max-width: 200px !important; /* aligns with Process card visuals */
+    height: auto !important;
+  }
+}
+@media (max-width: 420px){
+  .hero-img img{
+    max-width: 160px !important;
+  }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-row">
+      <a class="brand" href="#hero" aria-label="Stark Affiliates">
+        <img src="Stark logo white.png" alt="Stark Affiliates logo" loading="eager" width="224" height="56" />
+      </a>
+      <nav id="siteNav" aria-label="Primary">
+        <a href="#hero" data-i18n="nav.home" class="active">Home</a>
+        <a href="#about" data-i18n="nav.about">About Us</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#verticals" data-i18n="nav.verticals">Verticals</a>
+        <a href="#team" data-i18n="nav.team">Our Team</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang">
+        <label for="langSelect">Language</label>
+        <select id="langSelect" aria-label="Language selector">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="uk">UA</option>
+        </select>
+        <div class="cta">
+          <button class="btn secondary" onclick="openPopup('login')" data-i18n="cta.login">Log In</button>
+          <button class="btn primary" onclick="openPopup('signup')" data-i18n="cta.signup">Sign Up</button>
+        </div>
+        <div class="hamburger" id="hamburger" aria-label="Open menu" tabindex="0" role="button"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main / Hero -->
+  <main id="hero" aria-labelledby="heroTitle">
+    <section class="wrap">
+      <div>
+        <h1 id="heroTitle" data-i18n="hero.title">Exclusive Affiliate Program</h1>
+
+        <p class="lead" data-i18n="hero.subtitle">
+          You are invited to join our <strong>Family</strong> — an An Affiliate Program. This is your <strong>opportunity</strong> to connect with new partners to <strong>grow</strong> and <strong>success</strong>. 
+          Our <strong>Motto</strong> is to <strong>connect</strong> with people, Because eventually its <strong>not just about the Numbers</strong>, Its all about the <strong>people</strong> you are working with and <strong>succeeding together</strong>. 
+          Start your journey with us Today and take your performance to the <strong>Next Level</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn primary" onclick="openPopup('signup')" data-i18n="hero.primary">Join Our Family</button>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <img src="hero-mascot.png" alt="Stark red mascot waving" loading="eager" width="420" height="420" />
+      </div>
+    </section>
+  </main>
+
+  <!-- About Us -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" data-i18n="about.title">About Us</h2>
+
+    <!-- mascots outside the bubble -->
+    <img class="about-mascot about-mascot--left" src="mascot5.png" alt="" width="1200" height="1200" />
+    <img class="about-mascot about-mascot--right" src="mascot6.png" alt="" width="1200" height="1200" />
+
+    <div class="about-card">
+      <p data-i18n="about.body">
+        We are Stark Affiliates. 
+        <br>We’ve been known in the industry for more than 6 years in affiliate marketing.
+        What makes us different from others is that we actually listen to our partners and their needs.
+
+        <br><br>At the end of the day, it’s not just about the numbers, it’s about the people you work with and succeeding together.
+        It all starts and ends with healthy communication and mutual understanding.
+
+        <br><br>We focus on providing the best service and always put our partners first.
+        That’s how we’ve been working for years, and that’s how we’ll keep working.
+      </p>
+    </div>
+  </section>
+
+  <section id="analytics" aria-labelledby="analyticsTitle">
+    <h2 id="analyticsTitle" data-i18n="analytics.title">Us in Numbers</h2>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem">
+        <p class="value" data-i18n="analytics.partners.v">500+</p>
+        <div class="label" data-i18n="analytics.partners.l">Partners</div>
+      </div>
+      <div class="stat" role="listitem">
+        <p class="value" data-i18n="analytics.offers.v">1000+</p>
+        <div class="label" data-i18n="analytics.offers.l">Active Offers</div>
+      </div>
+      <div class="stat" role="listitem">
+        <p class="value" data-i18n="analytics.geos.v">70+</p>
+        <div class="label" data-i18n="analytics.geos.l">GEOs (WW)</div>
+      </div>
+      <div class="stat" role="listitem">
+        <p class="value" data-i18n="analytics.payouts.v">48h</p>
+        <div class="label" data-i18n="analytics.payouts.l">Fast Payouts</div>
+      </div>
+      <div class="stat" role="listitem">
+        <p class="value" data-i18n="analytics.support.v">24/7</p>
+        <div class="label" data-i18n="analytics.support.l">Account Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="processTitle">
+    <h2 id="processTitle" data-i18n="process.title">Our Process</h2>
+    <p class="kicker" style="text-align:center" data-i18n="process.kicker">Six straightforward steps to launch, measure, and scale with Stark Affiliates.</p>
+    <div class="process-grid" role="list">
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step1.kicker">Step 1</div>
+        <h3 data-i18n="process.step1.title">Share Your Current Campaigns & Goal</h3>
+        <p data-i18n="process.step1.body">Share with Stark Affiliates your current campaigns with the expected EPL goal.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step2.kicker">Step 2</div>
+        <h3 data-i18n="process.step2.title">We Match You With the Right Advertisers</h3>
+        <p data-i18n="process.step2.body">Stark Affiliates will find the best advertisers that fit your terms and the expected target.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step3.kicker">Step 3</div>
+        <h3 data-i18n="process.step3.title">Instant Setup & Integrations</h3>
+        <p data-i18n="process.step3.body">Set up integrations, support, and URLs for offers on the spot.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step4.kicker">Step 4</div>
+        <h3 data-i18n="process.step4.title">Meet Your Account Manager</h3>
+        <p data-i18n="process.step4.body">Get introduced to a Stark Affiliates account manager who will manage your needs and work together with you.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step5.kicker">Step 5</div>
+        <h3 data-i18n="process.step5.title">Review Performance & Operations</h3>
+        <p data-i18n="process.step5.body">Examine results with your personal account manager: daily caps, communication, payments, and ongoing management.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="kicker" data-i18n="process.step6.kicker">Step 6</div>
+        <h3 data-i18n="process.step6.title">Scale Up</h3>
+        <p data-i18n="process.step6.body">Scale up after proven results and getting to know us.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Verticals -->
+  <section id="verticals" aria-labelledby="verticalsTitle">
+    <h2 id="verticalsTitle" data-i18n="verticals.title">Our Verticals</h2>
+    <div class="bubbles">
+      <div class="bubble">
+        <div class="bubble-title" data-i18n="verticals.sports">Sports Betting</div>
+        <img src="sports.png" alt="Sports betting icon" loading="lazy" width="120" height="120" />
+      </div>
+      <div class="bubble">
+        <div class="bubble-title" data-i18n="verticals.bingo">Bingo</div>
+        <img src="bingo.png" alt="Bingo icon" loading="lazy" width="120" height="120" />
+      </div>
+      <div class="bubble">
+        <div class="bubble-title" data-i18n="verticals.casino">Casino</div>
+        <img src="casino.png" alt="Casino icon" loading="lazy" width="120" height="120" />
+      </div>
+      <div class="bubble">
+        <div class="bubble-title" data-i18n="verticals.roulette">Roulette</div>
+        <img src="roulette.png" alt="Roulette icon" loading="lazy" width="120" height="120" />
+      </div>
+      <div class="bubble">
+        <div class="bubble-title" data-i18n="verticals.poker">Poker</div>
+        <img src="poker.png" alt="Poker icon" loading="lazy" width="120" height="120" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" aria-labelledby="teamTitle">
+    <h2 id="teamTitle" data-i18n="team.title">Our Team</h2>
+    <p class="kicker" style="text-align:center" data-i18n="team.kicker">Experienced operators in affiliate marketing, media buying, and compliance.</p>
+    <div class="team-grid" role="list">
+      <article class="member" role="listitem">
+        <div class="avatar-wrap">
+          <img class="logo-avatar" src="Vic.png" alt="Affiliate Manager logo" loading="lazy" width="140" height="140" />
+        </div>
+        <h3 data-i18n="team.m1.name">Vic</h3>
+        <div class="role" data-i18n="team.m1.role">CEO</div>
+        <div class="social-buttons">
+          <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Microsoft Teams"><i class="bi bi-microsoft-teams"></i></a>
+          <a href="mailto:affiliate@example.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </div>
+      </article>
+      <article class="member" role="listitem">
+        <div class="avatar-wrap">
+          <img class="logo-avatar" src="Maryna.png" alt="Head of Operations logo" loading="lazy" width="140" height="140" />
+        </div>
+        <h3 data-i18n="team.m2.name">Maryna</h3>
+        <div class="role" data-i18n="team.m2.role">Head of Operations</div>
+        <div class="social-buttons">
+          <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Microsoft Teams"><i class="bi bi-microsoft-teams"></i></a>
+          <a href="mailto:media@example.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </div>
+      </article>
+      <article class="member" role="listitem">
+        <div class="avatar-wrap">
+          <img class="logo-avatar" src="Ergo.png" alt="Account Manager logo" loading="lazy" width="140" height="140" />
+        </div>
+        <h3 data-i18n="team.m3.name">Ergo</h3>
+        <div class="role" data-i18n="team.m3.role">Account Manager</div>
+        <div class="social-buttons">
+          <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Microsoft Teams"><i class="bi bi-microsoft-teams"></i></a>
+          <a href="mailto:compliance@example.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <h2 id="contactTitle" data-i18n="contact.title">Get in Touch</h2>
+    <div class="grid">
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="name" class="form-label" data-i18n="contact.form.name">Your Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div>
+            <label for="email" class="form-label" data-i18n="contact.form.email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="subject" class="form-label" data-i18n="contact.form.subject">Subject</label>
+            <input id="subject" name="subject" type="text" required />
+          </div>
+          <div>
+            <label for="geo" class="form-label" data-i18n="contact.form.geo">Primary GEO</label>
+            <input id="geo" name="geo" type="text" placeholder="e.g. FR, AU" />
+          </div>
+        </div>
+        <div>
+          <label for="message" class="form-label" data-i18n="contact.form.message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+          <button type="submit" class="btn primary" data-i18n="contact.form.send">Send Message</button>
+          <span id="formResponse" class="kicker" style="display:none">✅</span>
+        </div>
+      </form>
+      <div>
+        <div class="member" aria-hidden="true">
+          <div class="avatar-wrap">
+            <img class="logo-avatar" src="contact mascot.png" alt="" loading="lazy" width="140" height="140" />
+          </div>
+          <h3 data-i18n="contact.box.title">Prefer fast onboarding?</h3>
+          <p class="kicker" data-i18n="contact.box.body">Use the Sign Up button to apply directly. Approvals for qualified partners are quick.</p>
+          <button class="btn secondary" onclick="openPopup('signup')" data-i18n="contact.box.cta">Open Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social">
+      <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="#" aria-label="Microsoft Teams"><i class="bi bi-microsoft-teams"></i></a>
+    </div>
+    <p>© 2025 Stark Affiliates. <span data-i18n="footer.rights">All rights reserved.</span></p>
+  </footer>
+
+  <!-- Popups -->
+  <div class="popup-overlay" id="popup-signup" aria-hidden="true" role="dialog" aria-label="Sign Up">
+    <div class="popup">
+      <span class="close" onclick="closePopup('signup')">×</span>
+      <h3 data-i18n="popup.signup">Sign Up</h3>
+      <iframe src="https://starkaffiliates.scaleo.app/signup/affiliate" width="100%" height="520" style="border:none" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+  <div class="popup-overlay" id="popup-login" aria-hidden="true" role="dialog" aria-label="Log In">
+    <div class="popup">
+      <span class="close" onclick="closePopup('login')">×</span>
+      <h3 data-i18n="popup.login">Log In</h3>
+      <iframe src="https://starkaffiliates.scaleo.app/login" width="100%" height="520" style="border:none" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+
+  <!-- Floating utilities: Go up + Join Now -->
+  <div class="float-utilities" aria-hidden="true">
+    <button id="scrollTopBtn" title="Back to top" aria-label="Back to top"></button>
+    <!-- clean label; fireworks are separate -->
+    <button id="joinNow" title="Join now" onclick="openPopup('signup')" data-i18n="cta.join">Join Now</button>
+  </div>
+  <!-- Fireworks layer (outside button, around it) -->
+  <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+
+  <script>
+    /* -------- i18n dictionary (fixed multi-line subtitles + HTML) -------- */
+    const I18N = {
+      en:{
+        nav:{home:'Home',about:'About Us',process:'Process',verticals:'Verticals',team:'Our Team',contact:'Contact'},
+        cta:{login:'Log In',signup:'Sign Up',join:'Join Now'},
+        hero: {
+          title: "Exclusive Affiliate Program",
+          subtitle: `  You are invited to join our <strong>Family</strong> — an An Affiliate Program. This is your <strong>opportunity</strong> to connect with new partners to <strong>grow</strong> and <strong>success</strong>. 
+Our <strong>Motto</strong> is to <strong>connect</strong> with people, Because eventually its <strong>not just about the Numbers</strong>, Its all about the <strong>people</strong> you are working with and <strong>succeeding together</strong>. 
+Start your journey with us Today and take your performance to the <strong>Next Level</strong>.
+`,
+          primary: "Join Our Family"
+        },
+        about:{
+          title:'About Us',
+          body:'We are Stark Affiliates. 
+<br>We’ve been known in the industry for more than 6 years in affiliate marketing.
+What makes us different from others is that we actually listen to our partners and their needs.
+
+<br><br>At the end of the day, it’s not just about the numbers, it’s about the people you work with and succeeding together.
+It all starts and ends with healthy communication and mutual understanding.
+
+<br><br>We focus on providing the best service and always put our partners first.
+That’s how we’ve been working for years, and that’s how we’ll keep working.
+'
+        },
+        analytics:{
+          title:'Us in Numbers',
+          partners:{v:'500+', l:'Partners'},
+          offers:{v:'1000+', l:'Active Offers'},
+          geos:{v:'70+', l:'GEOs (WW)'},
+          payouts:{v:'<48h', l:'Fast Payouts'},
+          support:{v:'24/7', l:'Account Support'}
+        },
+        process:{title:'Our Process',kicker:'Six straightforward steps to launch, measure, and scale with Stark Affiliates.',
+          step1:{kicker:'Step 1',title:'Share Your Current Campaigns & Goal',body:'Share with Stark Affiliates your current campaigns with the expected EPL goal.'},
+          step2:{kicker:'Step 2',title:'We Match You With the Right Advertisers',body:'Stark Affiliates will find the best advertisers that fit your terms and the expected target.'},
+          step3:{kicker:'Step 3',title:'Instant Setup & Integrations',body:'Set up integrations, support, and URLs for offers on the spot.'},
+          step4:{kicker:'Step 4',title:'Meet Your Account Manager',body:'Get introduced to a Stark Affiliates account manager who will manage your needs and work together with you.'},
+          step5:{kicker:'Step 5',title:'Review Performance & Operations',body:'Examine results with your personal account manager: daily caps, communication, payments, and ongoing management.'},
+          step6:{kicker:'Step 6',title:'Scale Up',body:'Scale up after proven results and getting to know us.'}
+        },
+        verticals:{title:'Our Verticals',sports:'Sports Betting',bingo:'Bingo',casino:'Casino',roulette:'Roulette',poker:'Poker'},
+        team:{
+          title:'Our Team',kicker:'Experienced operators in affiliate marketing, media buying, and compliance.',
+          m1:{name:'Vic',role:'CEO'},
+          m2:{name:'Maryna',role:'Head of Operations'},
+          m3:{name:'Ergo',role:'Account Manager'}
+        },
+        contact:{
+          title:'Get in Touch',
+          form:{name:'Your Name',email:'Email address',subject:'Subject',geo:'Primary GEO',message:'Message',send:'Send Message'},
+          box:{title:'Prefer fast onboarding?',body:'Use the Sign Up button to apply directly. Approvals for qualified partners are quick.',cta:'Open Sign Up'}
+        },
+        footer:{rights:'All rights reserved.'},
+        popup:{signup:'Sign Up',login:'Log In'}
+      },
+
+      ru:{
+        nav:{home:'Главная',about:'О нас',process:'Процесс',verticals:'Вертикали',team:'Команда',contact:'Контакты'},
+        cta:{login:'Войти',signup:'Регистрация',join:'Присоединиться'},
+        hero:{
+          title:'Эксклюзивная Партнерская программа',
+          subtitle: `Присоединяйтесь к нашей <strong>Семье</strong> — партнёрской программе, созданной, чтобы помочь вам <strong>максимизировать результат</strong>. Здесь вы находите новых партнёров, растёте вместе и достигаете реальных результатов. Мы верим, что <strong>люди работают с людьми</strong>: честная коммуникация, общие цели и долгосрочные отношения важнее быстрых побед. Начните путь с нами уже сегодня и поднимите свой бизнес на новый уровень.`,
+          primary:'Начать зарабатывать'
+        },
+        about:{
+          title:'О нас',
+          body:'Мы — Stark Affiliates, уже 6 лет известны в индустрии партнёрских сетей. Наша особенность проста: мы действительно слушаем. Потребности партнёров — это наши потребности, потому что ЛЮДИ РАБОТАЮТ С ЛЮДЬМИ. Прозрачная коммуникация и взаимопонимание — основа нашей работы. Мы концентрируемся на сервисе и всегда ставим партнёров на первое место. Так мы работали много лет и будем продолжать.'
+        },
+        analytics:{
+          title:'О нас в цифрах',
+          partners:{v:'500+', l:'Партнеров'},
+          offers:{v:'1000+', l:'Активных офферов'},
+          geos:{v:'70+', l:'Стран (WW)'},
+          payouts:{v:'<48h', l:'Быстрые выплаты'},
+          support:{v:'24/7', l:'Поддержка'}
+        },
+        process:{title:'Наш процесс',kicker:'Шесть простых шагов, чтобы запустить, измерить и масштабировать успех вместе со Stark Affiliates.',
+          step1:{kicker:'Шаг 1',title:'Поделитесь кампаниями и целью',body:'Расскажите Stark Affiliates о текущих кампаниях и целевом EPL.'},
+          step2:{kicker:'Шаг 2',title:'Подберём подходящих рекламодателей',body:'Мы найдём рекламодателей, максимально соответствующих вашим условиям и целям.'},
+          step3:{kicker:'Шаг 3',title:'Моментальная настройка и интеграции',body:'Сразу настроим интеграции, поддержку и URL-адреса офферов.'},
+          step4:{kicker:'Шаг 4',title:'Знакомство с аккаунт-менеджером',body:'Вас представят аккаунт-менеджеру Stark Affiliates, который будет закрывать ваши потребности и работать с вами.'},
+          step5:{kicker:'Шаг 5',title:'Разбор результатов и операционки',body:'Совместно оцениваем результаты: суточные капы, коммуникацию, платежи и управление.'},
+          step6:{kicker:'Шаг 6',title:'Масштабирование',body:'Масштабируем после подтверждённых результатов и знакомства с процессами.'}
+        },
+        verticals:{title:'Наши вертикали',sports:'Ставки на спорт',bingo:'Бинго',casino:'Казино',roulette:'Рулетка',poker:'Покер'},
+        team:{
+          title:'Наша команда',kicker:'Опытные специалисты в аффилиат-маркетинге, медиабаинге и комплаенсе.',
+          m1:{name:'Вик',role:'Генеральный директор'},
+          m2:{name:'Марина',role:'Руководитель операций'},
+          m3:{name:'Эрго',role:'Аккаунт-менеджер'}
+        },
+        contact:{
+          title:'Связаться с нами',
+          form:{name:'Ваше имя',email:'Email',subject:'Тема',geo:'Основные ГЕО',message:'Сообщение',send:'Отправить'},
+          box:{title:'Не хочешь ждать?',body:'Регистрируйся прямо сейчас',cta:'Начать зарабатывать'}
+        },
+        footer:{rights:'Все права защищены.'},
+        popup:{signup:'Регистрация',login:'Войти'}
+      },
+
+      uk:{
+        nav:{home:'Головна',about:'Про нас',process:'Процес',verticals:'Вертикалі',team:'Команда',contact:'Контакти'},
+        cta:{login:'Увійти',signup:'Реєстрація',join:'Приєднатися'},
+        hero:{
+          title:'Ексклюзивна партнерска програма',
+          subtitle: `Приєднуйтесь до нашої <strong>Родини</strong> — партнерської програми, створеної, щоб допомогти вам <strong>максимізувати результат</strong>. Тут ви знаходите нових партнерів, зростаєте разом і досягаєте справжніх результатів. Ми віримо, що <strong>люди працюють з людьми</strong>: прозора комунікація, спільні цілі і довгострокові відносини важливіші за швидкі перемоги. Розпочніть шлях із нами вже сьогодні та підніміть свій бізнес на новий рівень.`,
+          primary:'Почати заробляти'
+        },
+        about:{
+          title:'Про нас',
+          body:'Ми — Stark Affiliates, понад 6 років відомі в індустрії партнерських мереж. Наша відмінність проста: ми справді слухаємо. Потреби партнерів — це наші потреби, адже ЛЮДИ ПРАЦЮЮТЬ З ЛЮДЬМИ. Відкрита комунікація та взаєморозуміння — основа нашої роботи. Ми зосереджені на сервісі і завжди ставимо партнерів на перше місце. Так працювали роками і так будемо далі.'
+        },
+        analytics:{
+          title:'Про нас у цифрах',
+          partners:{v:'500+', l:'Партнерів'},
+          offers:{v:'1000+', l:'Активних оферів'},
+          geos:{v:'70+', l:'Країн (WW)'},
+          payouts:{v:'<48h', l:'Швидкі виплати'},
+          support:{v:'24/7', l:'Підтримка'}
+        },
+        process:{title:'Наш процес',kicker:'Шість простих кроків, щоб запустити, виміряти й масштабувати успіх разом із Stark Affiliates.',
+          step1:{kicker:'Крок 1',title:'Поділіться кампаніями та ціллю',body:'Розкажіть Stark Affiliates про поточні кампанії та очікуваний EPL.'},
+          step2:{kicker:'Крок 2',title:'Підберемо відповідних рекламодавців',body:'Ми знайдемо рекламодавців, що найкраще відповідають вашим умовам і цілям.'},
+          step3:{kicker:'Крок 3',title:'Миттєве налаштування та інтеграції',body:'Одразу налаштуємо інтеграції, підтримку та URL-адреси оферів.'},
+          step4:{kicker:'Крок 4',title:'Знайомство з акаунт-менеджером',body:'Вас познайомлять з акаунт-менеджером Stark Affiliates, який закриватиме ваші потреби і працюватиме разом із вами.'},
+          step5:{kicker:'Крок 5',title:'Огляд результатів та операцій',body:'Разом оцінюємо результати: денні капи, комунікацію, платежі та менеджмент.'},
+          step6:{kicker:'Крок 6',title:'Масштабування',body:'Масштабуємо після підтверджених результатів і знайомства з процесами.'}
+        },
+        verticals:{title:'Наші вертикалі',sports:'Ставки на спорт',bingo:'Бінго',casino:'Казино',roulette:'Рулетка',poker:'Покер'},
+        team:{
+          title:'Наша команда',kicker:'Досвідчені фахівці в affiliate-маркетингу, медіабаїнгу та комплаєнсі.',
+          m1:{name:'Вік',role:'Генеральний директор'},
+          m2:{name:'Марина',role:'Керівник операцій'},
+          m3:{name:'Ерго',role:'Аккаунт-менеджер'}
+        },
+        contact:{
+          title:'Зв’яжіться з нами',
+          form:{name:'Ваше ім’я',email:'Email',subject:'Тема',geo:'Основні ГЕО',message:'Повідомлення',send:'Надіслати'},
+          box:{title:'Не хочеш чекати?',body:'Зареєструйся вже зараз',cta:'Відкрити реєстрацію'}
+        },
+        footer:{rights:'Всі права захищено.'},
+        popup:{signup:'Реєстрація',login:'Увійти'}
+      }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    const nodes = document.querySelectorAll('[data-i18n]');
+
+    function setLang(lang){
+      const dict = I18N[lang] || I18N.en;
+      nodes.forEach(n=>{
+        const path = n.dataset.i18n.split('.');
+        let cur = dict;
+        for(const k of path) cur = cur?.[k];
+        if(typeof cur === 'string'){
+          n.innerHTML = cur;
+        }
+      });
+      document.documentElement.lang = lang;
+      localStorage.setItem('stark-lang', lang);
+    }
+    langSelect.addEventListener('change', e=>setLang(e.target.value));
+    setLang(localStorage.getItem('stark-lang') || 'en');
+
+    // Smooth scroll active state
+    const nav = document.getElementById('siteNav');
+    const burger = document.getElementById('hamburger');
+    function toggleNav(){ nav.classList.toggle('open'); }
+    if(burger){
+      burger.addEventListener('click', toggleNav);
+      burger.addEventListener('keypress', (e)=>{ if(e.key==='Enter'||e.key===' ') toggleNav(); });
+    }
+    const links = nav.querySelectorAll('a[href^="#"]');
+    const sections = [...links].map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        const id = '#'+entry.target.id;
+        const link = nav.querySelector(`a[href="${id}"]`);
+        if(link) link.classList.toggle('active', entry.isIntersecting && entry.intersectionRatio>.6);
+      });
+    },{threshold:.6});
+    sections.forEach(s=>obs.observe(s));
+
+    // Popups
+    function openPopup(type){
+      const el = document.getElementById('popup-'+type);
+      el.style.display='flex';
+      el.setAttribute('aria-hidden','false');
+    }
+    function closePopup(type){
+      const el = document.getElementById('popup-'+type);
+      el.style.display='none';
+      el.setAttribute('aria-hidden','true');
+    }
+    window.openPopup=openPopup; window.closePopup=closePopup;
+
+    // Floating utilities visibility
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const joinNow = document.getElementById('joinNow');
+    const fireworks = document.getElementById('fireworks');
+    let fwTimer = null;
+
+    function setFloatVisibility(){
+      const y = document.documentElement.scrollTop || document.body.scrollTop;
+      const show = y > 160; // appear a bit earlier
+      /* keep button display logic simple & robust */
+      joinNow.style.display = show ? 'inline-flex' : 'none';
+      if(show){
+        startFireworks();
+      }else{
+        stopFireworks();
+      }
+    }
+    window.addEventListener('scroll', setFloatVisibility, {passive:true});
+    window.addEventListener('load', setFloatVisibility);
+
+    scrollTopBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // $$$ Fireworks logic (animated $ sparks around Join Now)
+    function launchFireworksBurst(){
+      if(getComputedStyle(joinNow).display==='none') return;
+      const rect = joinNow.getBoundingClientRect();
+      const baseX = rect.left + rect.width/2;
+      const baseY = rect.top + rect.height/2;
+
+      const count = 12;
+      for(let i=0;i<count;i++){
+        const sp = document.createElement('span');
+        sp.className = 'spark';
+        sp.textContent = '$';
+
+        const angle = (Math.PI*2) * Math.random();
+        const dist = 60 + Math.random()*90; // 60–150px
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        sp.style.setProperty('--dx', dx+'px');
+        sp.style.setProperty('--dy', dy+'px');
+
+        sp.style.fontSize = (16 + Math.random()*12) + 'px';
+        sp.style.animationDelay = (Math.random()*120) + 'ms';
+
+        sp.style.left = baseX+'px';
+        sp.style.top = baseY+'px';
+
+        fireworks.appendChild(sp);
+        setTimeout(()=>sp.remove(), 1000);
+      }
+    }
+
+    function startFireworks(){
+      if(fwTimer) return;
+      launchFireworksBurst();
+      fwTimer = setInterval(launchFireworksBurst, 2400);
+    }
+    function stopFireworks(){
+      if(fwTimer){ clearInterval(fwTimer); fwTimer=null; }
+    }
+
+    // Form submit (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const ok = e.target.checkValidity();
+      const msg = document.getElementById('formResponse');
+      msg.style.display = ok ? 'inline' : 'none';
+    });
+  </script>
+</body>
+</html>
